@@ -24,12 +24,9 @@
   padding: 0;
 }
 
-/* Konturen:
-   Zwischen den Kacheln ist eine Lücke (gap). Jede Kachel
-   zeichnet ihre Kontur selbst (box-shadow) – so fliegen die
-   Linien beim Start mit den Kacheln herein. */
 html {
   overflow-x: hidden;
+  scroll-behavior: smooth;      /* sanftes Scrollen nach «Klick me» */
 }
 
 body {
@@ -41,6 +38,12 @@ body {
   color: var(--dunkel);
   font-family: var(--text);
   line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--titel);
+  font-weight: 500;
+  line-height: 1.05;
 }
 
 a {
@@ -58,18 +61,32 @@ img[src=""] {
   opacity: 0;                   /* leere Bilder ausblenden */
 }
 
-/* ---------- Kopfzeile ---------- */
-.kopf {
+
+/* ---------- Gemeinsame Regeln ---------- */
+.kopf, .raster, .info, .fuss {
   display: grid;
-  grid-template-columns: 1fr auto auto;
   gap: var(--linie);
-  height: 84px;
 }
 
-.kopf > * {
+.kopf > *, .fuss > * {
   display: flex;
   align-items: center;
   padding: 0 32px;
+}
+
+.dunkel-feld {
+  background: var(--bordeaux);
+  color: var(--creme);
+}
+
+
+/* ---------- Kopfzeile ---------- */
+.kopf {
+  grid-template-columns: 1fr auto auto;
+  height: 84px;
+}
+
+.logo, .nav {
   background: var(--creme);
 }
 
@@ -86,16 +103,12 @@ img[src=""] {
 .optionen {
   min-width: 160px;
   border: 0;
-  background: var(--bordeaux);
-  color: var(--creme);
   cursor: pointer;
 }
 
 
 /* ---------- Projekt-Raster ---------- */
 .raster {
-  display: grid;
-  gap: var(--linie);
   height: 820px;
   grid-template-columns: 1.15fr 0.5fr 2fr 0.95fr;
   grid-template-rows: 1fr 1.4fr 0.8fr;
@@ -122,10 +135,9 @@ img[src=""] {
 .f2    { grid-area: f2; }
 .f3    { grid-area: f3; }
 
-/* Farben */
+/* Farben (p03 bekommt seine Farbe über .dunkel-feld) */
 .intro, .p02, .p04, .f1 { background: var(--creme); }
 .p01, .p05, .f2         { background: var(--blau); }
-.p03                    { background: var(--bordeaux); color: var(--creme); }
 .f3                     { background: var(--dunkel); }
 
 
@@ -138,10 +150,7 @@ img[src=""] {
 }
 
 .intro h1 {
-  font-family: var(--titel);
   font-size: 50px;
-  font-weight: 500;
-  line-height: 1.05;
   color: var(--bordeaux);
 }
 
@@ -183,10 +192,7 @@ img[src=""] {
 }
 
 .p03 h2 {
-  font-family: var(--titel);
   font-size: 46px;
-  font-weight: 500;
-  line-height: 1.05;
 }
 
 .klick-me {
@@ -216,22 +222,16 @@ img[src=""] {
 
 /* ---------- Projekt-Info ---------- */
 .info {
-  display: grid;
   grid-template-columns: 1.5fr 1fr;
-  gap: var(--linie);
   min-height: 420px;
 }
 
 .info-text {
   padding: 42px 40px;
-  background: var(--bordeaux);
-  color: var(--creme);
 }
 
 .info-text h3 {
-  font-family: var(--titel);
   font-size: 40px;
-  font-weight: 500;
 }
 
 .info-bild {
@@ -241,25 +241,12 @@ img[src=""] {
 
 /* ---------- Fusszeile ---------- */
 .fuss {
-  display: grid;
   grid-template-columns: 3fr 1fr;
-  gap: var(--linie);
   height: 70px;
 }
 
-.fuss > * {
-  display: flex;
-  align-items: center;
-  padding: 0 32px;
-}
-
-.fuss p { background: var(--creme); }
-.fuss a { background: var(--bordeaux); color: var(--creme); }
-
-
-/* Sanftes Scrollen nach «Klick me» */
-html {
-  scroll-behavior: smooth;
+.fuss p {
+  background: var(--creme);
 }
 
 
@@ -267,12 +254,15 @@ html {
    START-ANIMATION: Kacheln setzen sich zusammen
    ========================================= */
 
-/* Alle Kacheln */
+/* Konturen:
+   Zwischen den Kacheln ist eine Lücke (gap). Jede Kachel
+   zeichnet ihre Kontur selbst (box-shadow) – so fliegen die
+   Linien beim Start mit den Kacheln herein. */
 .kopf > *,
 .raster > *,
 .info > *,
 .fuss > * {
-  box-shadow: 0 0 0 var(--linie) var(--dunkel);   /* Kontur */
+  box-shadow: 0 0 0 var(--linie) var(--dunkel);
   animation: kachel-rein 0.9s cubic-bezier(.2, .8, .2, 1) both;
   animation-delay: var(--start, 0s);
 }
@@ -301,11 +291,11 @@ html {
 .p03   { --x: 0;      --y: 0;     --r:  0deg; --start: 1.35s; }
 
 /* Kopfzeile, Info und Fusszeile kommen danach */
-.kopf > *         { --y: -120px; --start: 1.60s; }
+.kopf > *              { --y: -120px; --start: 1.60s; }
 .kopf > *:nth-child(2) { --start: 1.70s; }
 .kopf > *:nth-child(3) { --start: 1.80s; }
-.info > *         { --y: 120px;  --start: 1.90s; }
-.fuss > *         { --y: 80px;   --start: 2.00s; }
+.info > *              { --y: 120px;  --start: 1.90s; }
+.fuss > *              { --y: 80px;   --start: 2.00s; }
 
 /* Wer keine Bewegung mag (Systemeinstellung): keine Animation */
 @media (prefers-reduced-motion: reduce) {
