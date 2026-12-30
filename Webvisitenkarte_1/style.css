@@ -195,11 +195,11 @@ img[src=""] {
   font-size: 46px;
 }
 
+/* ---------- «Klick me»-Knopf (in p01 und f2) ---------- */
 .klick-me {
   position: absolute;
   right: 0;
   bottom: 0;
-  min-width: 140px;
   padding: 16px 26px;
   background: var(--creme);
   color: var(--dunkel);
@@ -212,30 +212,56 @@ img[src=""] {
 
 
 /* ---------- Hover: Block wird grösser ----------
-   Beispiel für Projekt 03.
-   Für andere Projekte gleich aufbauen. */
+   Fährt man über einen Block, ändern sich die Spalten-
+   und Reihengrössen des Rasters. Der Block wächst,
+   die anderen werden etwas kleiner.
+   Normal:  Spalten 1.15fr 0.5fr 2fr 0.95fr
+            Reihen  1fr 1.4fr 0.8fr                    */
+
+/* Projekt 03 (Mitte) */
 .raster:has(.p03:hover) {
   grid-template-columns: 1fr 0.4fr 2.4fr 0.8fr;
   grid-template-rows: 0.8fr 1.7fr 0.7fr;
 }
 
-
-/* ---------- Projekt-Info ---------- */
-.info {
-  grid-template-columns: 1.5fr 1fr;
-  min-height: 420px;
+/* Projekt 02 (hoch, rechts) */
+.raster:has(.p02:hover) {
+  grid-template-columns: 1fr 0.4fr 1.6fr 1.6fr;
+  grid-template-rows: 1.1fr 1.5fr 0.6fr;
 }
 
-.info-text {
-  padding: 42px 40px;
+/* Fläche f2 (unten links) */
+.raster:has(.f2:hover) {
+  grid-template-columns: 1.7fr 0.4fr 1.7fr 0.8fr;
+  grid-template-rows: 0.8fr 1.1fr 1.3fr;
+}
+
+/* Projekt 05 (unten rechts) */
+.raster:has(.p05:hover) {
+  grid-template-columns: 1fr 0.4fr 1.6fr 1.6fr;
+  grid-template-rows: 0.8fr 1.1fr 1.3fr;
+}
+
+
+/* ---------- Projekt-Info (ohne Kacheln) ----------
+   Ruhige, normale Seite: kein Raster, keine Konturen,
+   keine Start-Animation. */
+.info {
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: start;
+  padding: 90px 70px;
+  background: var(--creme);
 }
 
 .info-text h3 {
   font-size: 40px;
+  color: var(--bordeaux);
+  margin-bottom: 20px;
 }
 
 .info-bild {
-  background: var(--blau);
+  aspect-ratio: 4 / 3;
 }
 
 
@@ -260,7 +286,6 @@ img[src=""] {
    Linien beim Start mit den Kacheln herein. */
 .kopf > *,
 .raster > *,
-.info > *,
 .fuss > * {
   box-shadow: 0 0 0 var(--linie) var(--dunkel);
   animation: kachel-rein 0.9s cubic-bezier(.2, .8, .2, 1) both;
@@ -290,16 +315,15 @@ img[src=""] {
 .f3    { --x: -30vw;  --y: 60vh;  --r: 12deg; --start: 1.15s; }
 .p03   { --x: 0;      --y: 0;     --r:  0deg; --start: 1.35s; }
 
-/* Kopfzeile, Info und Fusszeile kommen danach */
+/* Kopfzeile und Fusszeile kommen danach */
 .kopf > *              { --y: -120px; --start: 1.60s; }
 .kopf > *:nth-child(2) { --start: 1.70s; }
 .kopf > *:nth-child(3) { --start: 1.80s; }
-.info > *              { --y: 120px;  --start: 1.90s; }
 .fuss > *              { --y: 80px;   --start: 2.00s; }
 
 /* Wer keine Bewegung mag (Systemeinstellung): keine Animation */
 @media (prefers-reduced-motion: reduce) {
-  .kopf > *, .raster > *, .info > *, .fuss > * {
+  .kopf > *, .raster > *, .fuss > * {
     animation: none;
   }
 }
