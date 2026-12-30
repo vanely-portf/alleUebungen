@@ -1,0 +1,315 @@
+/* =========================================
+   WEB-VISITENKARTE · One-Pager Desktop
+   ========================================= */
+
+
+/* ---------- Einstellungen ---------- */
+:root {
+  --creme:    #E3DFCE;
+  --blau:     #94B1C8;
+  --bordeaux: #4C050C;
+  --dunkel:   #1A0905;
+
+  --linie: 3px;                 /* Dicke der Konturen */
+
+  --titel: "Lora", Georgia, serif;
+  --text:  "Elza Narrow", Arial, sans-serif;
+}
+
+
+/* ---------- Grundlagen ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Konturen:
+   Zwischen den Kacheln ist eine Lücke (gap). Jede Kachel
+   zeichnet ihre Kontur selbst (box-shadow) – so fliegen die
+   Linien beim Start mit den Kacheln herein. */
+html {
+  overflow-x: hidden;
+}
+
+body {
+  min-width: 1200px;
+  display: grid;
+  gap: var(--linie);
+  padding: var(--linie);
+  background: var(--creme);
+  color: var(--dunkel);
+  font-family: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+img[src=""] {
+  opacity: 0;                   /* leere Bilder ausblenden */
+}
+
+/* ---------- Kopfzeile ---------- */
+.kopf {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--linie);
+  height: 84px;
+}
+
+.kopf > * {
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  background: var(--creme);
+}
+
+.logo {
+  font-family: var(--titel);
+  font-size: 26px;
+  color: var(--bordeaux);
+}
+
+.nav {
+  gap: 40px;
+}
+
+.optionen {
+  min-width: 160px;
+  border: 0;
+  background: var(--bordeaux);
+  color: var(--creme);
+  cursor: pointer;
+}
+
+
+/* ---------- Projekt-Raster ---------- */
+.raster {
+  display: grid;
+  gap: var(--linie);
+  height: 820px;
+  grid-template-columns: 1.15fr 0.5fr 2fr 0.95fr;
+  grid-template-rows: 1fr 1.4fr 0.8fr;
+  grid-template-areas:
+    "intro  p01  p01  p02"
+    "intro  f1   p03  p02"
+    "f2     f3   p04  p05";
+  transition: all 0.4s ease;
+}
+
+.raster > * {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Position im Raster */
+.intro { grid-area: intro; }
+.p01   { grid-area: p01; }
+.p02   { grid-area: p02; }
+.p03   { grid-area: p03; }
+.p04   { grid-area: p04; }
+.p05   { grid-area: p05; }
+.f1    { grid-area: f1; }
+.f2    { grid-area: f2; }
+.f3    { grid-area: f3; }
+
+/* Farben */
+.intro, .p02, .p04, .f1 { background: var(--creme); }
+.p01, .p05, .f2         { background: var(--blau); }
+.p03                    { background: var(--bordeaux); color: var(--creme); }
+.f3                     { background: var(--dunkel); }
+
+
+/* ---------- Einleitung ---------- */
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 44px 38px;
+}
+
+.intro h1 {
+  font-family: var(--titel);
+  font-size: 50px;
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--bordeaux);
+}
+
+
+/* ---------- Projekt-Blöcke ---------- */
+.projekt img {
+  position: absolute;
+  inset: 0;
+}
+
+.etikett {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 9px 14px;
+  background: var(--creme);
+  border-top: var(--linie) solid var(--dunkel);
+  border-right: var(--linie) solid var(--dunkel);
+}
+
+.etikett:empty {
+  display: none;                /* leer = unsichtbar */
+}
+
+
+/* ---------- Grosses Projekt (03) ---------- */
+.p03 {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 44px 42px;
+}
+
+.nummer {
+  font-family: var(--titel);
+  font-size: 96px;
+  line-height: 0.85;
+  color: var(--blau);
+}
+
+.p03 h2 {
+  font-family: var(--titel);
+  font-size: 46px;
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.klick-me {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  min-width: 140px;
+  padding: 16px 26px;
+  background: var(--creme);
+  color: var(--dunkel);
+  border-top: var(--linie) solid var(--dunkel);
+  border-left: var(--linie) solid var(--dunkel);
+  font-family: var(--titel);
+  font-style: italic;
+  font-size: 20px;
+}
+
+
+/* ---------- Hover: Block wird grösser ----------
+   Beispiel für Projekt 03.
+   Für andere Projekte gleich aufbauen. */
+.raster:has(.p03:hover) {
+  grid-template-columns: 1fr 0.4fr 2.4fr 0.8fr;
+  grid-template-rows: 0.8fr 1.7fr 0.7fr;
+}
+
+
+/* ---------- Projekt-Info ---------- */
+.info {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--linie);
+  min-height: 420px;
+}
+
+.info-text {
+  padding: 42px 40px;
+  background: var(--bordeaux);
+  color: var(--creme);
+}
+
+.info-text h3 {
+  font-family: var(--titel);
+  font-size: 40px;
+  font-weight: 500;
+}
+
+.info-bild {
+  background: var(--blau);
+}
+
+
+/* ---------- Fusszeile ---------- */
+.fuss {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: var(--linie);
+  height: 70px;
+}
+
+.fuss > * {
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+}
+
+.fuss p { background: var(--creme); }
+.fuss a { background: var(--bordeaux); color: var(--creme); }
+
+
+/* Sanftes Scrollen nach «Klick me» */
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* =========================================
+   START-ANIMATION: Kacheln setzen sich zusammen
+   ========================================= */
+
+/* Alle Kacheln */
+.kopf > *,
+.raster > *,
+.info > *,
+.fuss > * {
+  box-shadow: 0 0 0 var(--linie) var(--dunkel);   /* Kontur */
+  animation: kachel-rein 0.9s cubic-bezier(.2, .8, .2, 1) both;
+  animation-delay: var(--start, 0s);
+}
+
+@keyframes kachel-rein {
+  from {
+    opacity: 0;
+    transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Woher jede Kachel kommt (--x, --y), Drehung (--r)
+   und wann sie startet (--start) */
+.p01   { --x: 0;      --y: -60vh; --r:  6deg; --start: 0.10s; }
+.f2    { --x: -50vw;  --y: 30vh;  --r: -8deg; --start: 0.25s; }
+.p02   { --x: 50vw;   --y: -20vh; --r:  9deg; --start: 0.40s; }
+.f1    { --x: -20vw;  --y: -50vh; --r: -5deg; --start: 0.55s; }
+.p04   { --x: 10vw;   --y: 60vh;  --r:  7deg; --start: 0.70s; }
+.intro { --x: -60vw;  --y: 0;     --r: -6deg; --start: 0.85s; }
+.p05   { --x: 50vw;   --y: 50vh;  --r: -9deg; --start: 1.00s; }
+.f3    { --x: -30vw;  --y: 60vh;  --r: 12deg; --start: 1.15s; }
+.p03   { --x: 0;      --y: 0;     --r:  0deg; --start: 1.35s; }
+
+/* Kopfzeile, Info und Fusszeile kommen danach */
+.kopf > *         { --y: -120px; --start: 1.60s; }
+.kopf > *:nth-child(2) { --start: 1.70s; }
+.kopf > *:nth-child(3) { --start: 1.80s; }
+.info > *         { --y: 120px;  --start: 1.90s; }
+.fuss > *         { --y: 80px;   --start: 2.00s; }
+
+/* Wer keine Bewegung mag (Systemeinstellung): keine Animation */
+@media (prefers-reduced-motion: reduce) {
+  .kopf > *, .raster > *, .info > *, .fuss > * {
+    animation: none;
+  }
+}
