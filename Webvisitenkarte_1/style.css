@@ -1,21 +1,14 @@
-/* =========================================
-   WEB-VISITENKARTE · One-Pager Desktop
-   ========================================= */
-
-
-/* ---------- Einstellungen ---------- */
 :root {
   --creme:    #E3DFCE;
   --blau:     #94B1C8;
   --bordeaux: #4C050C;
   --dunkel:   #1A0905;
 
-  --linie: 3px;                 /* Dicke der Konturen */
+  --linie: 2px;                 /* Dicke der Konturen */
 
   --titel: "Lora", Georgia, serif;
   --text:  "Elza Narrow", Arial, sans-serif;
 }
-
 
 /* ---------- Grundlagen ---------- */
 * {
@@ -104,6 +97,7 @@ img[src=""] {
   min-width: 160px;
   border: 0;
   cursor: pointer;
+  font: inherit;
 }
 
 
